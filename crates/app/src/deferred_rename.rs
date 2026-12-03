@@ -614,9 +614,12 @@ mod tests {
             assert!(!too_long_for(&item, "Short name"), "{name}");
             assert!(too_long_for(&item, &"x".repeat(250)), "{name}");
         }
-        // A video: fits as a file, not with yt-dlp's files beside it.
+        // A video: one past the room its files leave (this system's limits: Windows' path of
+        // 259, Linux's and macOS's name of 255), so it fits as a file, not with yt-dlp's files
+        // beside it.
         let mut video = Item::new(1, url, dir.join("a.mp4"), crate::model::Category::Video);
-        let name = "x".repeat(200);
+        let room = mdm_engine::naming::stem_room(&dir).expect("room in the temporary folder");
+        let name = "x".repeat(room + 1);
         assert!(!too_long_for(&video, &name));
         video.video = Some(crate::model::VideoSpec {
             selector: "best".into(),
