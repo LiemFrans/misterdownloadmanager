@@ -594,6 +594,7 @@ Bug fixes from the first days of 0.5.0, a Safari extension, and more file types.
 Everything below ships together, in version 0.6.0, the next release.
 
 - ✅ Up to 5120 connections per download once Options → Connection allows more than 32 (was 128)
+- ✅ The notification-area icon's library moves to tray-icon 0.27 on every system
 - ✅ Download video: a long error is shown whole (it scrolls, and copies from its right-click menu), and the window can be resized, the list taking the room, never larger than the screen allows ([#2848](https://github.com/anefzaoui/misterdownloadmanager/issues/2848))
 - ✅ MDM's own Windows calls move to windows-sys 0.101; Windows 7's build keeps its checks
 - ✅ Linux: the clipboard watch sets the clipboard up once, instead of every 2 seconds (each time a warning in a GNOME Wayland session) ([#2444](https://github.com/anefzaoui/misterdownloadmanager/issues/2444))
@@ -929,6 +930,9 @@ Everything below ships together, in version 0.6.0, the next release.
   several rows, which Space or the right-click menu's **Check** / **Uncheck** tick or untick
   together ([#973](https://github.com/anefzaoui/misterdownloadmanager/discussions/973),
   [#972](https://github.com/anefzaoui/misterdownloadmanager/discussions/972))
+- ✅ An expired link is renewed from the page the download was started from, for any site that
+  lists the file's link there: the same file (its size checked) takes over with no window
+  (in [#2739](https://github.com/anefzaoui/misterdownloadmanager/issues/2739))
 - ✅ The Scheduler's window can be resized and maximized: the queues' list and the queue's files
   take the room it gains, and it opens at the size it was left at
 - ✅ Download File Info can be made wider (its address, Save As and description boxes widen with
@@ -3152,6 +3156,7 @@ Everything below ships together, in version 0.6.0, the next release.
   edits come back into the catalogs by themselves, a machine row approved there loses its
   machine mark, and a person's reviewed rows stay protected; pull requests on the catalogs still
   work
+- ✅ Lab: the screenshot script (`tools/lab/docs-shots.ps1`) waits until the window reports a theme as drawn (and for the window to appear) instead of a fixed pause, and stops with an error naming the theme when the deadline passes, so a slow build no longer shoots the previous theme ([#2916](https://github.com/anefzaoui/misterdownloadmanager/issues/2916))
 
 ## Being worked on
 
