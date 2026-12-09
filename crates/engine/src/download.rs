@@ -107,7 +107,7 @@ const PREEMPT_MIN: Duration = Duration::from_millis(20);
 pub const MAX_CONNECTIONS: u32 = 32;
 /// The most connections once the user allows more than `MAX_CONNECTIONS` (issue #12); the
 /// engine never opens more, whatever it is given.
-pub const MAX_CONNECTIONS_UNLOCKED: u32 = 128;
+pub const MAX_CONNECTIONS_UNLOCKED: u32 = 5120;
 
 #[derive(Clone, Debug)]
 pub struct Options {
@@ -9231,7 +9231,8 @@ mod tests {
         };
         assert_eq!(with(0).connections(), 1);
         assert_eq!(with(100).connections(), 100);
-        assert_eq!(with(5000).connections(), MAX_CONNECTIONS_UNLOCKED);
+        assert_eq!(with(5000).connections(), 5000);
+        assert_eq!(with(9000).connections(), MAX_CONNECTIONS_UNLOCKED);
     }
 
     #[tokio::test]

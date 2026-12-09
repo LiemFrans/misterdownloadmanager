@@ -11293,7 +11293,7 @@ msgid "The new file gets a number: name (1)"
 msgstr "புதிய கோப்புக்கு ஒரு எண் கிடைக்கும்: பெயர் (1)"
 
 #. text in requestedit.rs
-#. Site rule / a download's Connection settings: the number of connections typed is out of range; {max} is 32 (or 128)
+#. Site rule / a download's Connection settings: the number of connections typed is out of range; {max} is 32 (or 5120)
 msgid "The number of connections must be from 1 to {max}"
 msgstr "இணைப்புகளின் எண்ணிக்கை 1 முதல் {max} வரை இருக்க வேண்டும்"
 

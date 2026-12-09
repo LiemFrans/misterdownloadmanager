@@ -172,7 +172,7 @@ pub const MAX_PATH: usize = 4096;
 /// The most files a torrent's `select-file` may name.
 pub const MAX_SELECTED: usize = 100_000;
 /// The most connections asked for (MDM keeps a download within its own limit).
-pub const MAX_CONNECTIONS: u32 = 128;
+pub const MAX_CONNECTIONS: u32 = 5120;
 
 /// Headers a program may not set: the request's own framing, which the engine writes.
 const FRAMING: &[&str] = &[
@@ -585,7 +585,7 @@ mod tests {
             json!({"on-download-complete": "/bin/sh"}),
             json!({"dir": "relative/folder"}),
             json!({"split": "0"}),
-            json!({"split": "1000"}),
+            json!({"split": (MAX_CONNECTIONS + 1).to_string()}),
             json!({"pause": "yes"}),
             json!({"gid": "xyz"}),
             json!({"gid": "6d646d0000000001"}),

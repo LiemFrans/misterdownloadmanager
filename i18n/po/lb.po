@@ -11293,7 +11293,7 @@ msgid "The new file gets a number: name (1)"
 msgstr "Déi nei Datei kritt eng Nummer: Numm (1)"
 
 #. text in requestedit.rs
-#. Site rule / a download's Connection settings: the number of connections typed is out of range; {max} is 32 (or 128)
+#. Site rule / a download's Connection settings: the number of connections typed is out of range; {max} is 32 (or 5120)
 msgid "The number of connections must be from 1 to {max}"
 msgstr "D'Zuel vun de Verbindunge muss vun 1 bis {max} sinn"
 

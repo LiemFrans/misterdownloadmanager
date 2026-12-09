@@ -1403,7 +1403,7 @@ impl Settings {
         .unwrap_or_default()
     }
 
-    /// The most connections Options → Connection lets a download use: 32, or 128 once more are
+    /// The most connections Options → Connection lets a download use: 32, or 5120 once more are
     /// allowed.
     pub fn connection_limit(&self) -> u32 {
         if self.many_connections {
@@ -2834,14 +2834,16 @@ mod tests {
         let url = |u: &str| url::Url::parse(u).unwrap();
         assert_eq!(s.connections_for(&url("ftp://ftp.slow.org/a")), 1);
         assert_eq!(s.connections_for(&url("https://fast.org/a")), 8);
-        // Beyond 32 only once allowed (issue #12), and never beyond 128.
+        // Beyond 32 only once allowed (issue #12), and never beyond 5120.
         s.max_connections = 100;
-        s.conn_exceptions.push(("big.org".into(), 500));
+        s.conn_exceptions.push(("big.org".into(), 5000));
+        s.conn_exceptions.push(("huge.org".into(), 9000));
         assert_eq!(s.connections_for(&url("https://fast.org/a")), 32);
         assert_eq!(s.connections_for(&url("https://big.org/a")), 32);
         s.many_connections = true;
         assert_eq!(s.connections_for(&url("https://fast.org/a")), 100);
-        assert_eq!(s.connections_for(&url("https://big.org/a")), 128);
+        assert_eq!(s.connections_for(&url("https://big.org/a")), 5000);
+        assert_eq!(s.connections_for(&url("https://huge.org/a")), 5120);
         // An older settings file has no switch: locked.
         let old: Settings = serde_json::from_str(r#"{"max_connections": 64}"#).unwrap();
         assert!(!old.many_connections);

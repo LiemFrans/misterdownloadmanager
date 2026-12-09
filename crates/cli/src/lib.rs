@@ -49,7 +49,7 @@ enum Cmd {
         /// the download's cookies, Referer or headers.
         #[arg(long = "mirror")]
         mirrors: Vec<url::Url>,
-        /// Maximum connections (1 to 128). Default: the app's exception for the address's site
+        /// Maximum connections (1 to 5120). Default: the app's exception for the address's site
         /// (Options → Connection, #1778), else 8.
         #[arg(short, long,
               value_parser = clap::value_parser!(u32).range(1..=MAX_CONNECTIONS_UNLOCKED as i64))]
@@ -263,7 +263,7 @@ enum Cmd {
         /// Split the video into multiple files based on its chapters (needs ffmpeg).
         #[arg(long)]
         split_chapters: bool,
-        /// Connections per stream (1 to 128), as `get`'s: MDM's engine downloads the streams
+        /// Connections per stream (1 to 5120), as `get`'s: MDM's engine downloads the streams
         /// yt-dlp finds (#769), one in pieces (HLS, DASH) this many pieces at once.
         #[arg(short, long, default_value_t = Options::default().max_connections,
               value_parser = clap::value_parser!(u32).range(1..=MAX_CONNECTIONS_UNLOCKED as i64))]
@@ -313,7 +313,7 @@ enum Cmd {
         /// Folder to save into: a folder named after the list is made there.
         #[arg(short, long, default_value = ".")]
         output: PathBuf,
-        /// Connections per stream (1 to 128), as for `video-get`.
+        /// Connections per stream (1 to 5120), as for `video-get`.
         #[arg(short, long, default_value_t = Options::default().max_connections,
               value_parser = clap::value_parser!(u32).range(1..=MAX_CONNECTIONS_UNLOCKED as i64))]
         connections: u32,
@@ -489,7 +489,7 @@ enum Cmd {
     Resume {
         /// The `<file>.mdm.json` next to the unfinished download.
         state: PathBuf,
-        /// Maximum connections (1 to 128). Default: the app's exception for the address's site
+        /// Maximum connections (1 to 5120). Default: the app's exception for the address's site
         /// (Options → Connection, #1778), else 8.
         #[arg(short, long,
               value_parser = clap::value_parser!(u32).range(1..=MAX_CONNECTIONS_UNLOCKED as i64))]
